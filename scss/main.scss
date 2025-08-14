@@ -1,0 +1,108 @@
+@use 'reset';
+
+.header {
+  padding-top: 79px;
+  background-color: #fff;
+}
+
+.container {
+  width: 1210px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.menu {
+  &__wrap {
+    border-top: 1px solid #eaeaea;
+    border-bottom: 1px solid #eaeaea;
+  }
+  &__inner {
+    display: flex;
+  }
+  &__submenu {
+    background-color: #f2e2fd;
+    &-item {
+      &:not(:last-child) {
+        margin-bottom: 16px;
+      }
+    }
+    &-link {
+      font-weight: 600;
+    }
+  }
+  &__link {
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  @media (min-width: 768px) {
+    &__inner {
+      gap: 20px;
+    }
+    &__item {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      min-height: 61px;
+      padding-top: 10px;
+      padding-bottom: 20px;
+      margin-bottom: -10px;
+      &:hover {
+        .menu__link:before {
+          width: calc(100% + 53px);
+        }
+        .menu__submenu {
+          margin-top: 0;
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    }
+    &__link {
+      position: relative;
+      &:before {
+        content: "";
+        position: absolute;
+        bottom: -16px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: #272724;
+        pointer-events: none;
+        transition: all 0.3s;
+      }
+    }
+    &__submenu {
+      width: 200px;
+      position: absolute;
+      top: 100%;
+      margin-top: 100px;
+      left: 0;
+      border-radius: 6px;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: margin-top .3s ease, opacity .3s ease, visibility .3s ease;
+    }
+  }
+  @media (max-width: 767px) {
+    &__wrap .container {
+      padding: 0;
+    }
+    &__inner {
+      flex-direction: column;
+    }
+    &__submenu {
+      //display: none;
+      padding: 10px 30px;
+    }
+    &__link {
+      display: block;
+      padding: 20px;
+    }
+  }
+}
